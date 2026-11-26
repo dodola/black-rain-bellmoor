@@ -1,0 +1,73 @@
+:root {
+ color-scheme:dark; --dark:#121818; --metal:#252c2a; --gold:#c6a16a; --line:#76664c;
+ --light:#f0e4c9; --soft:#c5c4b3; --red:#9f443b; --iron:#37403c; --edge:#080e0e;
+ --panel:#18201fed; --serif:"Songti SC","Noto Serif CJK SC","SimSun",Georgia,serif;
+ --sans:"Microsoft YaHei","PingFang SC",sans-serif; --number:Georgia,"Times New Roman",serif;
+ --inset:max(16px,env(safe-area-inset-left)); --bottom:max(14px,env(safe-area-inset-bottom));
+ scrollbar-color:var(--line) var(--dark);
+}
+* {box-sizing:border-box}
+html,body,main {width:100%;height:100%;margin:0;overflow:hidden}
+body {background:var(--dark);color:var(--light);font:16px var(--sans)}
+main {position:relative;isolation:isolate}
+h1,h2,p {margin:0}
+button {font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:hover:enabled {color:#fff1c9;border-color:#cbb184}
+button:active:enabled {filter:brightness(1.17)}
+button:disabled {cursor:default}
+button:focus-visible,input:focus-visible,canvas:focus-visible {outline:2px solid #f8d187;outline-offset:2px}
+[hidden],#veil[hidden] {display:none!important}
+#world {position:absolute;inset:0;width:100%;height:100%;touch-action:none;outline:none;cursor:crosshair}
+canvas {image-rendering:pixelated}
+#hudInsets {position:absolute;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.hud-inputs {position:absolute;inset:0;pointer-events:none;z-index:1}
+.hud-inputs button,.ground-labels button {position:absolute;pointer-events:auto;appearance:none;border:0;background:transparent;color:transparent!important;padding:0;font:13px var(--sans);overflow:hidden;white-space:nowrap}
+.hud-inputs button:focus-visible,.ground-labels button:focus-visible {outline:2px solid #f2d9a3;outline-offset:0}
+.hud-status {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;pointer-events:none}
+.panel {box-shadow:0 0 0 2px var(--edge),inset 0 1px #566052,inset 0 -2px #101515}
+#modalBtns button {background:#2d342d;border:1px solid var(--line);box-shadow:inset 1px 1px #535748,inset -1px -1px #151c19}
+#modalBtns button:hover {background:#40463a}
+#veil {position:absolute;inset:0;display:grid;place-items:center;background:#0b12148a;z-index:3}
+.panel {width:min(92vw,454px);max-height:90dvh;overflow:auto;overscroll-behavior:contain;text-align:center;padding:20px 24px;border:1px solid #aa8e61;background:#1c2522f7}
+.panelmark {width:26px;height:26px}
+.panel h2 {font:700 26px/1.3 var(--serif);margin:5px 0 8px;letter-spacing:.08em;color:var(--light)}
+.panel p {font:14px/1.6 var(--sans);color:var(--soft)}
+#modalCopy:empty,#modalBtns:empty {display:none}
+.panel:has(.mouse-chooser) {width:min(94vw,480px)}
+.panel:has(.mouse-chooser) .panelmark {display:none}
+.mouse-chooser {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.mouse-chooser button {display:flex;align-items:center;gap:7px;min-width:0;min-height:52px;padding:5px 7px;text-align:left}
+.mouse-chooser button[aria-pressed=true] {background:#3a3c26;border-color:#cbb47b}
+.mouse-chooser .exp-art {flex:none;width:28px;height:28px;image-rendering:pixelated}
+.mouse-chooser strong,.mouse-chooser small {display:block;letter-spacing:0}
+.mouse-chooser strong {font:700 14px/1.28 var(--serif)}
+.mouse-chooser small {font:11px/1.32 var(--sans);color:var(--soft)}
+@media(max-width:340px){.mouse-chooser{grid-template-columns:1fr}}
+.helpgrid {margin:12px auto;display:grid;grid-template-columns:max-content 1fr;gap:5px 19px;max-width:280px;text-align:left;color:#d4d2bf;font:13px/1.4 var(--sans)}
+.helpgrid kbd {color:#dfc590;font:inherit}
+.grain {display:flex;justify-content:center;flex-wrap:wrap;gap:4px;border:0;margin:13px 0 0;padding:0}
+.grain legend {width:100%;margin-bottom:7px;font:600 14px var(--serif);color:var(--light)}
+.grain label {position:relative;padding:5px 7px;border:1px solid #596151;color:#c3c9bb;cursor:pointer;font:13px/1.35 var(--sans)}
+.grain label:has(:checked) {border-color:#c5a36d;background:#44493b;color:#fff0cb;box-shadow:inset 0 -2px #b29a67}
+.grain input {accent-color:#d1b278;margin:0 4px 0 0;vertical-align:middle}
+#sceneSampling {width:100%;margin-top:2px;font-size:12px}
+.grain:focus-within label:has(:focus-visible) {outline:2px solid #f4d39a;outline-offset:1px}
+#modalBtns {display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+#modalBtns button {padding:9px 15px;font-size:14px}
+.panel:has(.area-legend) {width:min(92vw,560px)}
+#modalBody canvas[data-world-map] {display:block;width:100%;height:auto;margin-top:10px;border:1px solid #756c54}
+.area-legend {display:flex;justify-content:center;flex-wrap:wrap;gap:4px 12px;padding-top:8px;color:#d9c9a8;font:13px/1.5 var(--sans)}
+.area-legend span {display:inline-flex;align-items:center;gap:3px}.area-legend canvas {width:14px;height:14px}
+@media(max-width:580px){.panel{padding:14px}.grain label{padding:6px}}
+@media(max-height:490px) and (min-width:521px){.panel{padding:10px 18px}.panelmark{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+.panel:has(#atlasOverview) {width:min(92vw,850px);padding:16px 20px}
+.panel:has(#atlasOverview) .panelmark {display:none}
+#modalBody #atlasOverview {display:block;width:100%;height:clamp(160px,51dvh,480px);border:1px solid #6c7055;margin:10px auto 0}
+.atlas-key {display:flex;justify-content:center;flex-wrap:wrap;gap:4px 16px;padding:9px 0 2px;color:#d6d3be;font:13px/1.5 var(--sans)}
+.atlas-key span::before {content:attr(data-symbol);margin-right:4px;color:var(--pin,var(--gold))}
+.atlas-routes {display:flex;justify-content:center;flex-wrap:wrap;gap:4px 15px;border-top:1px solid #4c5244;margin:6px 0 0;padding-top:8px;color:var(--soft);font:13px/1.4 var(--serif)}
+.atlas-routes .lit {color:#a9d8c3}
+@media(max-width:580px){.panel:has(#atlasOverview){width:96vw;padding:12px}#modalBody #atlasOverview{height:clamp(175px,65vw,270px)}.atlas-key{gap:3px 9px}.atlas-routes{gap:4px 9px}}
+@media(max-height:490px) and (min-width:521px){.panel:has(#atlasOverview){padding:8px 13px}.panel:has(#atlasOverview) h2{font-size:20px;margin:0}.atlas-key,.atlas-routes{font-size:12px;padding-top:3px}.panel:has(#atlasOverview) #modalBtns{margin-top:6px}}
+@media(max-height:490px) and (min-width:521px){#modalBody #atlasOverview{height:clamp(125px,44dvh,190px)}}

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#161914"><title>黑雨圣堂 · 断钟之路</title><link rel="icon" href="data:,"><link rel="stylesheet" href="ui.css"><link rel="stylesheet" href="outfitter.css"><link rel="stylesheet" href="journey.css"><link rel="stylesheet" href="expedition.css"></head>
+<body><main id="screen" aria-label="黑雨圣堂游戏">
+<div id="hudInsets" aria-hidden="true"></div>
+<div class="hud-inputs" aria-label="游戏控制">
+ <button type="button" id="journeyBtn">远征地图</button><button type="button" id="bagBtn">装备与技能</button>
+ <button type="button" id="gear" aria-keyshortcuts="I">行装</button>
+ <button type="button" id="mapButton" aria-keyshortcuts="M">展开区域地图</button>
+ <button type="button" id="sound" aria-pressed="true">音效</button><button type="button" id="pause">暂停与显示设置</button>
+ <button type="button" id="overlayToggle" aria-pressed="false">叠加地图</button>
+ <button type="button" id="lootBtn" aria-pressed="false" title="显示附近战利品名称 (Alt)" hidden>地面战利品</button>
+ <button type="button" id="hint" hidden>互动</button>
+ <button type="button" id="hud-strike" data-action="strike" aria-keyshortcuts="J">攻击</button>
+ <button type="button" id="hud-dodge" data-action="dodge" aria-keyshortcuts="Space">翻滚</button>
+ <button type="button" id="hud-flare" data-action="flare" aria-keyshortcuts="F">法术</button>
+ <button type="button" id="hud-talent" data-action="talent" aria-keyshortcuts="R">战技</button>
+ <button type="button" id="hud-potion" data-action="potion" aria-keyshortcuts="Q">药剂</button>
+ <button type="button" id="mouse-left" aria-haspopup="dialog">更换左键技能</button>
+ <button type="button" id="mouse-right" aria-haspopup="dialog">更换右键技能</button>
+</div>
+<canvas id="world" tabindex="0" aria-label="断钟之路三维场景。方向键移动，J 攻击，空格翻滚，F 施法，E 互动，I 打开行装。Shift+Tab 返回 HUD 控件。"></canvas>
+<div id="groundLabels" class="ground-labels" hidden></div>
+<div class="hud-status" aria-label="游戏状态">
+ <span id="qname"></span><span id="qtext"></span><span id="heroLevel"></span><span id="heroEmbers"></span><span id="vocationName"></span>
+ <span id="healthOrb" role="meter" aria-label="生命" aria-valuemin="0"><span id="hp"></span></span>
+ <span id="oilOrb" role="meter" aria-label="灯油" aria-valuemin="0"><span id="oil"></span></span>
+ <span id="xpRail" role="meter" aria-label="经验" aria-valuemin="0" aria-valuemax="100"></span>
+ <span id="mapCaption"></span><span id="weatherName"></span><span id="pots"></span>
+ <span id="bossStatus" role="meter" aria-label="首领生命" aria-valuemin="0" hidden></span>
+ <span id="announce" role="status" aria-live="polite"></span>
+</div>
+<div id="veil"><section class="panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalCopy" tabindex="-1"><canvas class="panelmark" data-icon="bell" width="32" height="32" aria-hidden="true"></canvas><h2 id="modalTitle">正在进入断钟之路</h2><p id="modalCopy">正在载入角色与场景。</p><div id="modalBody"></div><div id="modalBtns"></div></section></div>
+</main><script src="game.js"></script></body></html>
